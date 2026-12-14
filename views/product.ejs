@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
+    .card { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; }
+    .out-of-stock { color: red; font-weight: bold; }
+    .in-stock { color: green; }
+    </style>
+</head>
+<body>
+    <h1 style="margin-left: auto;">Product Lists of <%=products.length  %> products</h1>
+      <div class="grid">
+        <% products.forEach(product=>{ %> 
+        <div class="card">
+            <h3><%= product.name%></h3>
+            <p>Category: <%= product.category %></p>
+             <p>Price:<%= product.price %>rs</p>
+                     <% if (product.inStock) { %>
+          <p class="in-stock">In Stock</p>
+        <% } else { %>
+          <p class="out-of-stock">Out of Stock</p>
+        <% } %>
+        </div>
+       <% })%> 
+      </div>
+</body>
+</html>
